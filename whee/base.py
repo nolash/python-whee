@@ -15,7 +15,7 @@ class Interface:
 
 
     def put(self, k, v, exist_ok=False):
-        """Retrieve value for key.
+        """Set value for key.
 
         :raises: ValueError if value is in a format that cannot be stored.
         :raises: ConnectionRefusedError if store is locked.

@@ -40,7 +40,7 @@ class ValkeyStore(Interface):
         k = ensure_bytes_key(k)
         if self.have(k):
             if not exist_ok:
-                raise FileExistsError()
+                raise FileExistsError(k.hex())
             logg.debug('valkeystore put (replace) {} <- {}'.format(k, v))
         else:
             logg.debug('valkeystore put {} <- {}'.format(k, v))

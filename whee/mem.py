@@ -23,7 +23,7 @@ class MemStore(Interface):
         k = self.__to_store_key(k)
         r = self.v.get(k)
         if r == None:
-            raise FileNotFoundError()
+            raise FileNotFoundError(k)
         logg.debug('memstore get {} -> {}'.format(k, r))
         return r
 
