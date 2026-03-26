@@ -2,6 +2,7 @@ import logging
 import unittest
 import tempfile
 import uuid
+import shutil
 
 from whee.fs import FsStore
 
@@ -12,9 +13,13 @@ logg = logging.getLogger()
 class TestFs(unittest.TestCase):
 
     def setUp(self):
-        dp = tempfile.mkdtemp()
+        self.base = tempfile.mkdtemp()
         uu = uuid.uuid4()
-        self.store = FsStore(base=dp, dbname=str(uu), levels=2)
+        self.store = FsStore(base=self.base, dbname=str(uu), levels=2)
+
+
+    def tearDown(self):
+        shutil.rmtree(self.base)
 
 
     def test_get_put(self):
@@ -33,6 +38,13 @@ class TestFs(unittest.TestCase):
         self.store.delete(b'foo')
         with self.assertRaises(FileNotFoundError):
             self.store.delete(b'foo')
+
+
+    def test_short(self):
+        self.store.put(b'f', b'oo')
+        self.store.put(b'fo', b'o')
+        self.store.put(b'foo', b'')
+
 
 if __name__ == '__main__':
     unittest.main()

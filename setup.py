@@ -6,7 +6,7 @@ f.close()
 
 setup(
         name='wheepy',
-        version='0.0.5',
+        version='0.0.5a2',
         description='Unified interface to key value with locking and transactions.',
         author='Louis Holbrook',
         author_email='dev@holbrook.no',
@@ -22,6 +22,7 @@ setup(
             'whee',
             'whee.couchdb',
             'whee.valkey',
+            'whee.fs',
         ],
         url='https://holbrook.no/src/whee/',
         )

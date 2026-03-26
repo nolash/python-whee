@@ -43,6 +43,7 @@ class FsStore(Interface):
         f = open(fp, 'wb')
         f.write(v)
         f.close()
+        logg.debug('fs put {} under {}'.format(k, fp))
 
 
     def delete(self, k):
@@ -51,18 +52,23 @@ class FsStore(Interface):
 
 
     def to_levelpath(self, k):
+        s = ''
         if isinstance(k, bytes):
             k = k.hex()
         else:
             bytes.fromhex(k)
-        s = ''
+
         l = len(k)
-        c = 0
-        for i in range(self.levels):
-            s += k[c:c+2] + '/'
-            c += 2
-        if c == l:
-            s = s[:-1]
+        if l <= self.levels * 2:
+            #levels = len(k) - 1
+            s = '_/' + k
         else:
-            s += k[c:]
+            c = 0
+            for i in range(self.levels):
+                s += k[c:c+2] + '/'
+                c += 2
+            if c == l:
+                s = s[:-1]
+            else:
+                s += k[c:]
         return os.path.join(self.base, s)
