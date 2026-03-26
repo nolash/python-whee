@@ -6,7 +6,7 @@ f.close()
 
 setup(
         name='wheepy',
-        version='0.0.3',
+        version='0.0.5',
         description='Unified interface to key value with locking and transactions.',
         author='Louis Holbrook',
         author_email='dev@holbrook.no',
@@ -16,6 +16,7 @@ setup(
         extras_require={
             'couchdb': ['couchdb~=1.2'],
             'valkey': ['valkey~=6.1.1'],
+            'fs': ['xdg-base-dirs~=6.0.2'],
         },
         packages=[
             'whee',
