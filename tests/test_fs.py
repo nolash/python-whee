@@ -22,7 +22,7 @@ class TestFs(unittest.TestCase):
         shutil.rmtree(self.base)
 
 
-    def test_get_put(self):
+    def test_fs_get_put(self):
         r = self.store.have(b'foo')
         self.assertFalse(r)
         self.store.put(b'foo', b'bar')
@@ -40,10 +40,36 @@ class TestFs(unittest.TestCase):
             self.store.delete(b'foo')
 
 
-    def test_short(self):
+    def test_fs_short(self):
         self.store.put(b'f', b'oo')
         self.store.put(b'fo', b'o')
         self.store.put(b'foo', b'')
+
+
+    def test_fs_match(self):
+        self.store.put(b'afoo', b'inky')
+        self.store.put(b'abar', b'pinky')
+        self.store.put(b'abaz', b'blinky')
+        self.store.put(b'barbarbar', b'blinky')
+        self.store.match(b'a')
+        r = list(self.store)
+        self.assertEqual(len(r), 3)
+
+        self.store.match(b'ab')
+        r = list(self.store)
+        self.assertEqual(len(r), 2)
+
+
+    def test_fs_all(self):
+        self.store.put(b'afoo', b'inky')
+        self.store.put(b'abar', b'pinky')
+        self.store.put(b'abaz', b'blinky')
+        self.store.put(b'barbarbar', b'blinky')
+        r = list(self.store)
+        self.assertEqual(len(r), 4)
+
+        r = list(self.store.iter())
+        self.assertEqual(len(r), 4)
 
 
 if __name__ == '__main__':

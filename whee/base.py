@@ -37,6 +37,14 @@ class Interface:
         raise NotImplementedError()
 
 
+    def match(self, k):
+        """Returns an iterator matching all stored keys that start with the given key.
+
+        :raises: IOError if query fails for any reason.
+        """
+        raise NotImplementedError()
+
+
     def start(self):
         """Start a store transaction.
 
