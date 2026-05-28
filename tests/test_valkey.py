@@ -11,7 +11,7 @@ class TestValkey(unittest.TestCase):
     def setUp(self):
         self.store = ValkeyStore(124)
 
-    def test_get_put(self):
+    def test_valkey_get_put(self):
         # remove the initial delete once we are creating temporary test dbs 
         try:
             self.store.delete(b'foo')
@@ -32,6 +32,25 @@ class TestValkey(unittest.TestCase):
         self.store.delete(b'foo')
         with self.assertRaises(FileNotFoundError):
             self.store.delete(b'foo')
+
+
+    def test_valkey_fs_match(self):
+        self.store.put(b'afoo', b'inky')
+        self.store.put(b'abar', b'pinky')
+        self.store.put(b'abaz', b'blinky')
+        self.store.put(b'barbarbar', b'blinky')
+        self.store.match(b'a')
+        r = list(self.store)
+        self.assertEqual(len(r), 3)
+
+        self.store.match(b'ab')
+        r = list(self.store)
+        self.assertEqual(len(r), 2)
+
+        self.store.delete(b'afoo')
+        self.store.delete(b'abar')
+        self.store.delete(b'abaz')
+        self.store.delete(b'barbarbar')
 
 
 if __name__ == '__main__':

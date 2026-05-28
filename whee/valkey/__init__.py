@@ -20,6 +20,9 @@ class ValkeyStore(Interface):
         if user != None:
             self.db.auth(user, passphrase)
         self.db.ping()
+        self.it = None
+        self.crsr = 0
+        self.i = 0
 
 
     def have(self, k):
@@ -53,3 +56,33 @@ class ValkeyStore(Interface):
             raise FileNotFoundError
         logg.debug('valkeystore delete {}'.format(k))
         self.db.delete(k)
+
+
+    def match(self, k):
+        k = ensure_bytes_key(k)
+        self.crsr, self.it = self.db.scan(cursor=self.crsr, match=k + b'*')
+        self.i = 0
+
+
+    def __iter__(self):
+        if self.it != None:
+            return self
+
+
+    # TODO: example shows use both cursor and key match for iteration?
+    def __next__(self):
+        if self.crsr > 0:
+            raise StopIteration()
+        try:
+            v = self.it[self.i]
+        except IndexError:
+            self.i = -1
+            self.it = None
+            self.crsr = 0
+            raise StopIteration()
+        self.i += 1
+        return v
+
+
+    def iter(self):
+        return self.__iter__()
