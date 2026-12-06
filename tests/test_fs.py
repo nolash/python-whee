@@ -72,5 +72,15 @@ class TestFs(unittest.TestCase):
         self.assertEqual(len(r), 4)
 
 
+    def test_fs_start_stop(self):
+        self.store.start()
+        self.store.put(b'afoo', b'inky')
+        self.store.put(b'abar', b'pinky')
+        self.store.put(b'abaz', b'blinky')
+        self.store.stop()
+        r = self.store.get(b'afoo')
+        self.assertEqual(r, b'inky')
+
+
 if __name__ == '__main__':
     unittest.main()

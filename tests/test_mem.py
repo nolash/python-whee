@@ -30,6 +30,15 @@ class TestMem(unittest.TestCase):
         with self.assertRaises(FileNotFoundError):
             self.store.delete(b'foo')
         
+    def test_mem_start_stop(self):
+        self.store.start()
+        self.store.put(b'afoo', b'inky')
+        self.store.put(b'abar', b'pinky')
+        self.store.put(b'abaz', b'blinky')
+        self.store.stop()
+        r = self.store.get(b'afoo')
+        self.assertEqual(r, b'inky')
+
 
 if __name__ == '__main__':
     unittest.main()

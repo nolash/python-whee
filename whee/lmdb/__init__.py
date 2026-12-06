@@ -70,6 +70,7 @@ class LMDBStore(Interface):
         k = ensure_bytes_key(k)
         self.crsr = self.tx.cursor()
         if not self.crsr.set_range(k):
+            self.crsr.close()
             self.crsr = None
             return
         self.pfx = k
@@ -94,10 +95,12 @@ class LMDBStore(Interface):
         k = self.crsr.key()
         logg.debug('next {} {}'.format(k, self.pfx))
         if len(self.pfx) > 0 and not k.startswith(self.pfx):
+            self.crsr.close()
             self.crsr = None
             self.pfx = None
             raise StopIteration()
         if not self.crsr.next():
+            self.crsr.close()
             self.crsr = None
             self.pfx = None
         return k
@@ -110,6 +113,7 @@ class LMDBStore(Interface):
             raise FileNotFoundError()
         return self.tx.delete(k)
 
+
     def start(self, write=True):
         self.__open(write)
 
@@ -119,7 +123,6 @@ class LMDBStore(Interface):
             self.tx.commit()
         self.tx = None
         self.writing = False
-        return
 
 
     def abort(self):
@@ -127,10 +130,7 @@ class LMDBStore(Interface):
             self.tx.abort()
         self.tx = None
         self.writing = False
-        return
 
 
     def stop(self):
-        self.commit()
-        self.writing = False
-        self.tx = None
+        self.flush()
