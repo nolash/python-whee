@@ -35,7 +35,7 @@ class ValkeyStore(Interface):
         r = self.db.get(k)
         if r == None:
             raise FileNotFoundError()
-        logg.debug('valkeystore get {} -> {}'.format(k, r))
+        logg.debug('valkeystore get {} -> {} ({})'.format(k, r, type(r)))
         return r
 
 
@@ -86,3 +86,11 @@ class ValkeyStore(Interface):
 
     def iter(self):
         return self.__iter__()
+
+
+    def start(self, write=True):
+        pass
+
+
+    def stop(self):
+        pass

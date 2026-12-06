@@ -6,7 +6,7 @@ f.close()
 
 setup(
         name='wheepy',
-        version='0.0.7a1',
+        version='0.0.8a1',
         description='Unified interface to key value with locking and transactions.',
         author='Louis Holbrook',
         author_email='dev@holbrook.no',
@@ -17,12 +17,14 @@ setup(
             'couchdb': ['couchdb~=1.2'],
             'valkey': ['valkey~=6.1.1'],
             'fs': ['xdg-base-dirs~=6.0.2'],
+            'lmdb': ['lmdb~=3.0.0'],
         },
         packages=[
             'whee',
             'whee.couchdb',
             'whee.valkey',
             'whee.fs',
+            'whee.lmdb',
         ],
         url='https://holbrook.no/src/whee/',
         )

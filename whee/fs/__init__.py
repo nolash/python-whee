@@ -150,3 +150,11 @@ class FsStore(Interface):
     def to_levelpath(self, k, trunc_short=True):
         s = self.to_levelsub(k, trunc_short=trunc_short)
         return os.path.join(self.base, s)
+
+
+    def start(self, write=True):
+        pass
+
+
+    def stop(self):
+        pass

@@ -48,8 +48,10 @@ class MemStore(Interface):
 
 
     def start(self):
-        raise PermissionError()
+        #raise PermissionError()
+        pass
 
 
     def stop(self):
-        raise PermissionError()
+        #raise PermissionError()
+        pass

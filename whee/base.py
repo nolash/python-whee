@@ -45,7 +45,7 @@ class Interface:
         raise NotImplementedError()
 
 
-    def start(self):
+    def start(self, write=True):
         """Start a store transaction.
 
         :raises: ConnectionError if the transaction cannot be made due to missing connection with the backend.
