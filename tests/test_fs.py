@@ -82,5 +82,10 @@ class TestFs(unittest.TestCase):
         self.assertEqual(r, b'inky')
 
 
+    def test_fs_close(self):
+        self.store.put(b'foo', b'bar')
+        self.store.close()
+
+
 if __name__ == '__main__':
     unittest.main()

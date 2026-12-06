@@ -158,3 +158,7 @@ class FsStore(Interface):
 
     def stop(self):
         pass
+
+
+    def close(self):
+        pass

@@ -55,3 +55,7 @@ class MemStore(Interface):
     def stop(self):
         #raise PermissionError()
         pass
+
+
+    def close(self):
+        pass

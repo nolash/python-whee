@@ -53,5 +53,20 @@ class TestValkey(unittest.TestCase):
         self.store.delete(b'barbarbar')
 
 
+    def test_valkey_start_stop(self):
+        self.store.start()
+        self.store.put(b'afoo', b'inky')
+        self.store.put(b'abar', b'pinky')
+        self.store.put(b'abaz', b'blinky')
+        self.store.stop()
+        r = self.store.get(b'afoo')
+        self.assertEqual(r, b'inky')
+
+
+    def test_valkey_close(self):
+        self.store.put(b'foo', b'bar')
+        self.store.close()
+
+
 if __name__ == '__main__':
     unittest.main()

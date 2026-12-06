@@ -94,3 +94,7 @@ class ValkeyStore(Interface):
 
     def stop(self):
         pass
+
+
+    def close(self):
+        self.db.close()

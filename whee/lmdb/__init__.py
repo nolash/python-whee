@@ -26,9 +26,12 @@ class LMDBStore(Interface):
 
 
     def __del__(self):
-        if self.tx != None:
-            self.tx.abort()
-        self.db.close()
+        try:
+            if self.tx != None:
+                self.tx.abort()
+            self.db.close()
+        except AttributeError:
+            pass
 
 
     def __open(self, write=False):
@@ -134,3 +137,8 @@ class LMDBStore(Interface):
 
     def stop(self):
         self.flush()
+
+
+    def close(self):
+        self.abort()
+        self.db.close()

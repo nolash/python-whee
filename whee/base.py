@@ -110,3 +110,9 @@ class Interface:
         :raises: IOError if query fails for any reason.
         """
         return 0
+
+
+    def close(self):
+        """Clean up database backend after use.
+        """
+        return NotImplementedError()
