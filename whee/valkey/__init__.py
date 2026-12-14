@@ -23,6 +23,8 @@ class ValkeyStore(Interface):
         self.it = None
         self.crsr = 0
         self.i = 0
+        self.pfx = None
+        self.pfxl = -1
 
 
     def have(self, k):
@@ -60,13 +62,17 @@ class ValkeyStore(Interface):
 
     def match(self, k):
         k = ensure_bytes_key(k)
+        self.pfx = k
+        logg.debug('key {} {}'.format(self.pfx, k))
+        self.pfxl = len(k)
         self.crsr, self.it = self.db.scan(cursor=self.crsr, match=k + b'*')
         self.i = 0
 
 
     def __iter__(self):
-        if self.it != None:
-            return self
+        if self.it == None:
+            self.match(b'')
+        return self
 
 
     # TODO: example shows use both cursor and key match for iteration?
@@ -79,7 +85,16 @@ class ValkeyStore(Interface):
             self.i = -1
             self.it = None
             self.crsr = 0
+            self.pfx = None
+            self.pfxl = -1
             raise StopIteration()
+
+        if self.pfxl > len(v):
+            raise StopIteration()
+
+        if v[:self.pfxl] != self.pfx:
+            raise StopIteration()
+
         self.i += 1
         return v
 
@@ -98,3 +113,7 @@ class ValkeyStore(Interface):
 
     def close(self):
         self.db.close()
+
+
+    def flush(self):
+        pass

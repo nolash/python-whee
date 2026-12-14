@@ -162,3 +162,7 @@ class FsStore(Interface):
 
     def close(self):
         pass
+
+
+    def flush(self):
+        pass
